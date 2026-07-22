@@ -3,6 +3,11 @@ import pytest
 from openep.domain.building.room import Room
 from openep.domain.electrical.device_location import DeviceLocation
 from openep.domain.electrical.mount_type import MountType
+from openep.foundation.exceptions.electrical import (
+    DeviceOutsideRoomException,
+    InvalidMountingHeightException,
+    InvalidRotationException,
+)
 from openep.foundation.geometry.two_d.bounding_box import BoundingBox
 from openep.foundation.geometry.two_d.point import Point
 from openep.foundation.identifiers.entity_id import EntityId
@@ -37,7 +42,7 @@ def test_create_device_location():
         rotation=0.0,
     )
 
-    assert location.room == room
+    assert location.room is room
     assert location.mount_type is MountType.WALL
     assert location.mounting_height.to_meters() == pytest.approx(1.05)
 
@@ -45,7 +50,7 @@ def test_create_device_location():
 def test_position_outside_room():
     room = create_room()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(DeviceOutsideRoomException):
         DeviceLocation(
             room=room,
             position=Point(
@@ -61,7 +66,7 @@ def test_position_outside_room():
 def test_negative_mounting_height():
     room = create_room()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidMountingHeightException):
         DeviceLocation(
             room=room,
             position=Point.origin(),
@@ -74,7 +79,7 @@ def test_negative_mounting_height():
 def test_invalid_rotation_low():
     room = create_room()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidRotationException):
         DeviceLocation(
             room=room,
             position=Point.origin(),
@@ -87,7 +92,7 @@ def test_invalid_rotation_low():
 def test_invalid_rotation_high():
     room = create_room()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidRotationException):
         DeviceLocation(
             room=room,
             position=Point.origin(),
@@ -130,7 +135,7 @@ def test_move_outside_room():
         rotation=0.0,
     )
 
-    with pytest.raises(ValueError):
+    with pytest.raises(DeviceOutsideRoomException):
         location.move_to(
             Point(
                 Length.from_meters(20),
