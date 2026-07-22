@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from openep.foundation.base.value_object import ValueObject
+from openep.foundation.units.area import Area
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,7 +38,24 @@ class Length(ValueObject):
         return self.millimeters
 
     def __add__(self, other: "Length") -> "Length":
+        if not isinstance(other, Length):
+            return NotImplemented
         return Length(self.millimeters + other.millimeters)
 
     def __sub__(self, other: "Length") -> "Length":
+        if not isinstance(other, Length):
+            return NotImplemented
         return Length(self.millimeters - other.millimeters)
+
+    def __mul__(self, other: "Length") -> Area:
+        if not isinstance(other, Length):
+            return NotImplemented
+        return Area.from_square_millimeters(
+            self.millimeters * other.millimeters
+        )
+
+    def __str__(self) -> str:
+        return f"{self.to_meters():.3f} m"
+
+    def __repr__(self) -> str:
+        return f"Length({self.millimeters} mm)"
