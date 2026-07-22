@@ -12,22 +12,20 @@ from uuid import UUID, uuid4
 
 @dataclass(frozen=True, slots=True)
 class EntityId:
-    """
-    Immutable identifier for domain entities.
-    """
+    """Immutable identifier for domain entities."""
 
     value: UUID
 
     @classmethod
     def new(cls) -> "EntityId":
-        """Create a new random identifier."""
+        """Create a new random EntityId."""
         return cls(uuid4())
 
     @classmethod
     def from_string(cls, value: str) -> "EntityId":
-        """Create an EntityId from a UUID string."""
+        """Create an EntityId from its string representation."""
         return cls(UUID(value))
 
     def __str__(self) -> str:
-        """Return the UUID as a string."""
+        """Return the identifier as a string."""
         return str(self.value)
