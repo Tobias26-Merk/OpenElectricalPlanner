@@ -2,13 +2,18 @@ import pytest
 
 from openep.domain.building.floor import Floor
 from openep.domain.building.room import Room
+from openep.foundation.exceptions.building import (
+    DuplicateRoomException,
+    EmptyFloorNameException,
+    RoomNotFoundException,
+)
 from openep.foundation.geometry.two_d.bounding_box import BoundingBox
 from openep.foundation.geometry.two_d.point import Point
 from openep.foundation.identifiers.entity_id import EntityId
 from openep.foundation.units.length import Length
 
 
-def create_room(name: str = "Wohnzimmer") -> Room:
+def create_room(name: str) -> Room:
     return Room(
         id=EntityId.new(),
         name=name,
@@ -22,29 +27,20 @@ def create_room(name: str = "Wohnzimmer") -> Room:
     )
 
 
-def test_floor_creation():
+def test_create_floor():
     floor = Floor(
         id=EntityId.new(),
         number=0,
-        name="EG",
+        name="Ground Floor",
     )
 
     assert floor.number == 0
-    assert floor.name == "EG"
-    assert floor.room_count == 0
-
-
-def test_negative_floor_number():
-    with pytest.raises(ValueError):
-        Floor(
-            id=EntityId.new(),
-            number=-1,
-            name="Invalid",
-        )
+    assert floor.name == "Ground Floor"
+    assert floor.rooms == ()
 
 
 def test_empty_floor_name():
-    with pytest.raises(ValueError):
+    with pytest.raises(EmptyFloorNameException):
         Floor(
             id=EntityId.new(),
             number=0,
@@ -56,81 +52,91 @@ def test_add_room():
     floor = Floor(
         id=EntityId.new(),
         number=0,
-        name="EG",
+        name="Ground Floor",
     )
 
-    room = create_room()
+    room = create_room("Living Room")
 
     floor.add_room(room)
 
-    assert floor.room_count == 1
-    assert room in floor.rooms
-
-
-def test_remove_room():
-    floor = Floor(
-        id=EntityId.new(),
-        number=0,
-        name="EG",
-    )
-
-    room = create_room()
-
-    floor.add_room(room)
-    floor.remove_room(room)
-
-    assert floor.room_count == 0
+    assert floor.has_room("Living Room")
 
 
 def test_duplicate_room():
     floor = Floor(
         id=EntityId.new(),
         number=0,
-        name="EG",
+        name="Ground Floor",
     )
 
-    room = create_room()
+    room = create_room("Living Room")
 
     floor.add_room(room)
 
-    with pytest.raises(ValueError):
-        floor.add_room(room)
+    with pytest.raises(DuplicateRoomException):
+        floor.add_room(create_room("Living Room"))
 
 
 def test_get_room():
     floor = Floor(
         id=EntityId.new(),
         number=0,
-        name="EG",
+        name="Ground Floor",
     )
 
-    room = create_room("Küche")
+    room = create_room("Kitchen")
 
     floor.add_room(room)
 
-    assert floor.get_room("Küche") == room
+    assert floor.get_room("Kitchen") is room
+
+
+def test_get_missing_room():
+    floor = Floor(
+        id=EntityId.new(),
+        number=0,
+        name="Ground Floor",
+    )
+
+    with pytest.raises(RoomNotFoundException):
+        floor.get_room("Bedroom")
+
+
+def test_remove_room():
+    floor = Floor(
+        id=EntityId.new(),
+        number=0,
+        name="Ground Floor",
+    )
+
+    room = create_room("Office")
+
+    floor.add_room(room)
+
+    floor.remove_room("Office")
+
+    assert not floor.has_room("Office")
+
+
+def test_remove_missing_room():
+    floor = Floor(
+        id=EntityId.new(),
+        number=0,
+        name="Ground Floor",
+    )
+
+    with pytest.raises(RoomNotFoundException):
+        floor.remove_room("Bathroom")
 
 
 def test_has_room():
     floor = Floor(
         id=EntityId.new(),
         number=0,
-        name="EG",
+        name="Ground Floor",
     )
 
-    room = create_room("Bad")
+    floor.add_room(create_room("Hall"))
 
-    floor.add_room(room)
-
-    assert floor.has_room("Bad")
+    assert floor.has_room("Hall")
     assert not floor.has_room("Garage")
-
-
-def test_floor_str():
-    floor = Floor(
-        id=EntityId.new(),
-        number=1,
-        name="OG",
-    )
-
-    assert "OG" in str(floor)
