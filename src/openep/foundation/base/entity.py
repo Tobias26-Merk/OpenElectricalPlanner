@@ -13,7 +13,7 @@ class Entity:
     Two entities are equal if they share the same EntityId.
     """
 
-    id: EntityId = field(default_factory=EntityId.new)
+    id: EntityId = field(default_factory=EntityId.new, init=False)
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Entity):

@@ -1,18 +1,24 @@
+from dataclasses import dataclass
+
 from openep.foundation.base.entity import Entity
-from openep.foundation.identifiers.entity_id import EntityId
+
+
+@dataclass(eq=False)
+class ExampleEntity(Entity):
+    name: str = ""
 
 
 def test_entities_with_same_id_are_equal():
-    entity_id = EntityId.new()
+    entity1 = ExampleEntity(name="A")
+    entity2 = ExampleEntity(name="B")
 
-    entity1 = Entity(entity_id)
-    entity2 = Entity(entity_id)
+    object.__setattr__(entity2, "id", entity1.id)
 
     assert entity1 == entity2
 
 
 def test_entities_with_different_ids_are_not_equal():
-    entity1 = Entity()
-    entity2 = Entity()
+    entity1 = ExampleEntity(name="A")
+    entity2 = ExampleEntity(name="B")
 
     assert entity1 != entity2
