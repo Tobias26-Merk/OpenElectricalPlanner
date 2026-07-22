@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from openep.foundation.geometry.two_d.boundary import Boundary
 from openep.foundation.base.value_object import ValueObject
 from openep.foundation.geometry.two_d.point import Point
 from openep.foundation.units.area import Area
@@ -9,7 +10,7 @@ from openep.foundation.units.length import Length
 
 
 @dataclass(frozen=True, slots=True)
-class BoundingBox(ValueObject):
+class BoundingBox(ValueObject, Boundary):
     """
     Immutable axis-aligned bounding box.
     """
