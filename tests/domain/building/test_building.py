@@ -2,108 +2,109 @@ import pytest
 
 from openep.domain.building.building import Building
 from openep.domain.building.floor import Floor
+from openep.foundation.exceptions.building import (
+    DuplicateFloorException,
+    EmptyBuildingNameException,
+    FloorNotFoundException,
+)
 from openep.foundation.identifiers.entity_id import EntityId
 
 
-def create_floor(number: int, name: str) -> Floor:
+def create_floor(number: int) -> Floor:
     return Floor(
         id=EntityId.new(),
         number=number,
-        name=name,
+        name=f"Floor {number}",
     )
 
 
-def test_new_building_has_no_floors():
+def test_create_building():
     building = Building(
         id=EntityId.new(),
-        name="Wohnhaus",
+        name="Office",
     )
 
-    assert building.floor_count == 0
+    assert building.name == "Office"
+    assert building.floors == ()
+
+
+def test_empty_building_name():
+    with pytest.raises(EmptyBuildingNameException):
+        Building(
+            id=EntityId.new(),
+            name="",
+        )
 
 
 def test_add_floor():
     building = Building(
         id=EntityId.new(),
-        name="Wohnhaus",
+        name="Office",
     )
 
-    floor = create_floor(0, "EG")
+    floor = create_floor(0)
 
     building.add_floor(floor)
 
-    assert building.floor_count == 1
-    assert floor in building.floors
+    assert building.has_floor(0)
 
 
-def test_remove_floor():
+def test_duplicate_floor():
     building = Building(
         id=EntityId.new(),
-        name="Wohnhaus",
+        name="Office",
     )
 
-    floor = create_floor(0, "EG")
-
-    building.add_floor(floor)
-    building.remove_floor(floor)
-
-    assert building.floor_count == 0
-
-
-def test_duplicate_floor_object_raises():
-    building = Building(
-        id=EntityId.new(),
-        name="Wohnhaus",
-    )
-
-    floor = create_floor(0, "EG")
+    floor = create_floor(0)
 
     building.add_floor(floor)
 
-    with pytest.raises(ValueError):
-        building.add_floor(floor)
-
-
-def test_duplicate_floor_number_raises():
-    building = Building(
-        id=EntityId.new(),
-        name="Wohnhaus",
-    )
-
-    building.add_floor(create_floor(0, "EG"))
-
-    with pytest.raises(ValueError):
-        building.add_floor(create_floor(0, "Ground Floor"))
+    with pytest.raises(DuplicateFloorException):
+        building.add_floor(create_floor(0))
 
 
 def test_get_floor():
     building = Building(
         id=EntityId.new(),
-        name="Wohnhaus",
+        name="Office",
     )
 
-    floor = create_floor(1, "OG")
+    floor = create_floor(1)
 
     building.add_floor(floor)
 
-    assert building.get_floor(1) == floor
+    assert building.get_floor(1) is floor
 
 
-def test_has_floor():
+def test_get_missing_floor():
     building = Building(
         id=EntityId.new(),
-        name="Wohnhaus",
+        name="Office",
     )
 
-    building.add_floor(create_floor(2, "DG"))
-
-    assert building.has_floor(2)
-    assert not building.has_floor(3)
+    with pytest.raises(FloorNotFoundException):
+        building.get_floor(99)
 
 
-def test_empty_name_raises():
-    with pytest.raises(ValueError):
-        Building(
-            id=EntityId.new(),
-            name="",
-        )
+def test_remove_floor():
+    building = Building(
+        id=EntityId.new(),
+        name="Office",
+    )
+
+    floor = create_floor(0)
+
+    building.add_floor(floor)
+    building.remove_floor(0)
+
+    assert not building.has_floor(0)
+
+
+def test_remove_missing_floor():
+    building = Building(
+        id=EntityId.new(),
+        name="Office",
+    )
+
+    with pytest.raises(FloorNotFoundException):
+        building.remove_floor(5)
