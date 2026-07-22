@@ -1,43 +1,71 @@
 import pytest
 
 from openep.domain.building.room import Room
-from openep.foundation.geometry.two_d.boundary import Boundary
+from openep.foundation.exceptions.building import (
+    EmptyRoomNameException,
+)
 from openep.foundation.geometry.two_d.bounding_box import BoundingBox
 from openep.foundation.geometry.two_d.point import Point
 from openep.foundation.identifiers.entity_id import EntityId
-from openep.foundation.units.area import Area
 from openep.foundation.units.length import Length
 
 
-class DummyBoundary(Boundary):
-    @property
-    def area(self):
-        return Area.from_square_meters(10)
-
-    @property
-    def width(self):
-        return Length.from_meters(2)
-
-    @property
-    def height(self):
-        return Length.from_meters(5)
-
-    @property
-    def center(self):
-        return Point(
-            Length.from_meters(1),
-            Length.from_meters(2.5),
-        )
-
-    def contains(self, point):
-        return True
-
-
-def test_room_accepts_boundary_interface():
-    room = Room(
-        id=EntityId.new(),
-        name="Test",
-        boundary=DummyBoundary(),
+def create_boundary() -> BoundingBox:
+    return BoundingBox(
+        Point.origin(),
+        Point(
+            Length.from_meters(5),
+            Length.from_meters(4),
+        ),
     )
 
-    assert room.area.to_square_meters() == 10
+
+def test_create_room():
+    room = Room(
+        id=EntityId.new(),
+        name="Living Room",
+        boundary=create_boundary(),
+    )
+
+    assert room.name == "Living Room"
+    assert room.width.to_meters() == pytest.approx(5.0)
+    assert room.height.to_meters() == pytest.approx(4.0)
+
+
+def test_empty_room_name():
+    with pytest.raises(EmptyRoomNameException):
+        Room(
+            id=EntityId.new(),
+            name="",
+            boundary=create_boundary(),
+        )
+
+
+def test_room_contains_point():
+    room = Room(
+        id=EntityId.new(),
+        name="Living Room",
+        boundary=create_boundary(),
+    )
+
+    assert room.contains(
+        Point(
+            Length.from_meters(2),
+            Length.from_meters(2),
+        )
+    )
+
+
+def test_room_does_not_contain_point():
+    room = Room(
+        id=EntityId.new(),
+        name="Living Room",
+        boundary=create_boundary(),
+    )
+
+    assert not room.contains(
+        Point(
+            Length.from_meters(10),
+            Length.from_meters(10),
+        )
+    )

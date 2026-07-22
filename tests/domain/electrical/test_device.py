@@ -4,6 +4,9 @@ from openep.domain.building.room import Room
 from openep.domain.electrical.device import Device
 from openep.domain.electrical.device_location import DeviceLocation
 from openep.domain.electrical.mount_type import MountType
+from openep.foundation.exceptions.electrical import (
+    EmptyDeviceNameException,
+)
 from openep.foundation.geometry.two_d.bounding_box import BoundingBox
 from openep.foundation.geometry.two_d.point import Point
 from openep.foundation.identifiers.entity_id import EntityId
@@ -39,39 +42,36 @@ def create_location(room: Room) -> DeviceLocation:
 
 def test_create_device():
     room = create_room()
-    location = create_location(room)
 
     device = Device(
         id=EntityId.new(),
         name="Outlet",
-        location=location,
+        location=create_location(room),
     )
 
     assert device.name == "Outlet"
-    assert device.location == location
+    assert device.location.room is room
 
 
 def test_empty_name():
     room = create_room()
-    location = create_location(room)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(EmptyDeviceNameException):
         Device(
             id=EntityId.new(),
             name="",
-            location=location,
+            location=create_location(room),
         )
 
 
 def test_device_str():
     room = create_room()
-    location = create_location(room)
 
     device = Device(
         id=EntityId.new(),
         name="Outlet",
-        location=location,
+        location=create_location(room),
     )
 
     assert "Outlet" in str(device)
-    assert room.name in str(device)
+    assert "Living Room" in str(device)
