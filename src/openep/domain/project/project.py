@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from openep.domain.electrical.network.electrical_network import ElectricalNetwork
 from openep.foundation.base.entity import Entity
 
 
@@ -13,3 +14,6 @@ class Project(Entity):
 
     name: str
     description: str = ""
+    electrical_network: ElectricalNetwork = field(
+        default_factory=ElectricalNetwork
+    )
