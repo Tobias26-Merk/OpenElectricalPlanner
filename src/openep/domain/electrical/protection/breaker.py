@@ -26,12 +26,7 @@ class Breaker(Entity):
     @property
     def designation(self) -> str:
         """
-        Returns the standard breaker designation.
-
-        Examples:
-            B16
-            C20
-            C32
+        Standard designation (e.g. B16, C32).
         """
         return (
             f"{self.characteristic.value}"
@@ -47,7 +42,4 @@ class Breaker(Entity):
         return self.poles == PoleCount.THREE
 
     def __str__(self) -> str:
-        return (
-            f"{self.designation} "
-            f"{self.poles.value}-pole"
-        )
+        return f"{self.designation} {self.poles.value}-pole"

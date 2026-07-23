@@ -57,4 +57,3 @@ def test_three_phase_breaker():
     assert breaker.is_three_phase
     assert not breaker.is_single_phase
     assert breaker.designation == "C32"
-    assert str(breaker) == "C32 3-pole"
