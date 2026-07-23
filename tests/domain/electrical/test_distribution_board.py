@@ -49,7 +49,7 @@ def test_create_circuit():
     assert board.circuit_count == 3
 
 
-def test_fill_gap_after_deleted_circuit():
+def test_reuse_deleted_circuit_number():
     board = DistributionBoard(
         id=EntityId.new(),
         name="DB-1",
