@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from openep.domain.electrical.device_location import DeviceLocation
+from openep.domain.electrical.device_type import DeviceType
 from openep.foundation.base.entity import Entity
 from openep.foundation.exceptions.electrical import (
     EmptyDeviceNameException,
@@ -18,6 +19,7 @@ class Device(Entity):
 
     id: EntityId
     name: str
+    device_type: DeviceType
     location: DeviceLocation
 
     def __post_init__(self) -> None:
@@ -27,6 +29,7 @@ class Device(Entity):
     def __str__(self) -> str:
         return (
             f"{self.__class__.__name__}("
+            f"type='{self.device_type.value}', "
             f"name='{self.name}', "
             f"room='{self.location.room.name}')"
         )
