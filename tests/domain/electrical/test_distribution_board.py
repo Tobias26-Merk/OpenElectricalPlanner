@@ -11,6 +11,8 @@ def test_create_distribution_board():
 
     assert board.name == "DB-1"
     assert board.circuit_count == 0
+    assert board.child_board_count == 0
+    assert board.parent_board is None
 
 
 def test_add_circuit():
@@ -62,3 +64,56 @@ def test_prevent_duplicate_circuits():
     board.add_circuit(circuit)
 
     assert board.circuit_count == 1
+
+
+def test_add_child_distribution_board():
+    main = DistributionBoard(
+        id=EntityId.new(),
+        name="NSHV",
+    )
+
+    sub = DistributionBoard(
+        id=EntityId.new(),
+        name="UV Produktion",
+    )
+
+    main.add_child_board(sub)
+
+    assert main.child_board_count == 1
+    assert sub in main.child_boards
+    assert sub.parent_board is main
+
+
+def test_prevent_duplicate_child_boards():
+    main = DistributionBoard(
+        id=EntityId.new(),
+        name="NSHV",
+    )
+
+    sub = DistributionBoard(
+        id=EntityId.new(),
+        name="UV Produktion",
+    )
+
+    main.add_child_board(sub)
+    main.add_child_board(sub)
+
+    assert main.child_board_count == 1
+
+
+def test_remove_child_distribution_board():
+    main = DistributionBoard(
+        id=EntityId.new(),
+        name="NSHV",
+    )
+
+    sub = DistributionBoard(
+        id=EntityId.new(),
+        name="UV Produktion",
+    )
+
+    main.add_child_board(sub)
+    main.remove_child_board(sub)
+
+    assert main.child_board_count == 0
+    assert sub.parent_board is None
