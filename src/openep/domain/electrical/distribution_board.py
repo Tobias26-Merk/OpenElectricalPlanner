@@ -32,6 +32,19 @@ class DistributionBoard(Entity):
         if circuit not in self.circuits:
             self.circuits.append(circuit)
 
+    def create_circuit(self) -> Circuit:
+        """
+        Creates a new circuit with the next free designation (F1, F2, ...),
+        adds it to the distribution board and returns it.
+        """
+        circuit = Circuit(
+            id=EntityId.new(),
+            name=f"F{self.circuit_count + 1}",
+        )
+
+        self.add_circuit(circuit)
+        return circuit
+
     def remove_circuit(self, circuit: Circuit) -> None:
         """
         Removes a circuit from the distribution board.
