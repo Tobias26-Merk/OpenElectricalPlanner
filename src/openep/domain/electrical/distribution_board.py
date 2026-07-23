@@ -34,10 +34,11 @@ class DistributionBoard(Entity):
 
     def create_circuit(self) -> Circuit:
         """
-        Creates a new circuit with the next free circuit number.
-        Existing circuits:
-            F1, F2, F4
-        -> creates F3
+        Creates a new circuit using the next free circuit number.
+
+        Example:
+            Existing: F1, F2, F4
+            Creates : F3
         """
 
         used_numbers = {
@@ -48,6 +49,7 @@ class DistributionBoard(Entity):
         }
 
         number = 1
+
         while number in used_numbers:
             number += 1
 
