@@ -17,23 +17,55 @@ class Circuit(Entity):
 
     id: EntityId
     name: str
+
     devices: list[Device] = field(default_factory=list)
+
     breaker: Breaker | None = None
     cable: Cable | None = None
 
     def add_device(self, device: Device) -> None:
+        """
+        Adds a device to the circuit.
+        """
         if device not in self.devices:
             self.devices.append(device)
 
     def remove_device(self, device: Device) -> None:
+        """
+        Removes a device from the circuit.
+        """
         if device in self.devices:
             self.devices.remove(device)
 
+    def clear_devices(self) -> None:
+        """
+        Removes all devices from the circuit.
+        """
+        self.devices.clear()
+
     def assign_breaker(self, breaker: Breaker) -> None:
+        """
+        Assigns a protective breaker.
+        """
         self.breaker = breaker
 
+    def remove_breaker(self) -> None:
+        """
+        Removes the assigned breaker.
+        """
+        self.breaker = None
+
     def assign_cable(self, cable: Cable) -> None:
+        """
+        Assigns a cable.
+        """
         self.cable = cable
+
+    def remove_cable(self) -> None:
+        """
+        Removes the assigned cable.
+        """
+        self.cable = None
 
     @property
     def device_count(self) -> int:
@@ -46,6 +78,10 @@ class Circuit(Entity):
     @property
     def has_cable(self) -> bool:
         return self.cable is not None
+
+    @property
+    def is_empty(self) -> bool:
+        return self.device_count == 0
 
     def __str__(self) -> str:
         return (
