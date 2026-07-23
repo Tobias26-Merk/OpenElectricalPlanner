@@ -45,6 +45,28 @@ def test_create_circuit():
     assert c1.name == "F1"
     assert c2.name == "F2"
     assert c3.name == "F3"
+
+    assert board.circuit_count == 3
+
+
+def test_fill_gap_after_deleted_circuit():
+    board = DistributionBoard(
+        id=EntityId.new(),
+        name="DB-1",
+    )
+
+    c1 = board.create_circuit()
+    c2 = board.create_circuit()
+    c3 = board.create_circuit()
+
+    board.remove_circuit(c2)
+
+    c4 = board.create_circuit()
+
+    assert c1.name == "F1"
+    assert c3.name == "F3"
+    assert c4.name == "F2"
+
     assert board.circuit_count == 3
 
 

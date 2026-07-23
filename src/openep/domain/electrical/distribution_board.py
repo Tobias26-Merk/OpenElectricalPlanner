@@ -34,12 +34,23 @@ class DistributionBoard(Entity):
 
     def create_circuit(self) -> Circuit:
         """
-        Creates a new circuit with the next free designation (F1, F2, ...),
-        adds it to the distribution board and returns it.
+        Creates a new circuit using the next available designation.
+        Example: F1, F2, F3 ...
         """
+
+        used = {
+            int(c.name[1:])
+            for c in self.circuits
+            if c.name.startswith("F") and c.name[1:].isdigit()
+        }
+
+        number = 1
+        while number in used:
+            number += 1
+
         circuit = Circuit(
             id=EntityId.new(),
-            name=f"F{self.circuit_count + 1}",
+            name=f"F{number}",
         )
 
         self.add_circuit(circuit)
@@ -55,13 +66,6 @@ class DistributionBoard(Entity):
     def add_child_board(self, board: DistributionBoard) -> None:
         """
         Adds a child distribution board.
-
-        Example:
-
-            NSHV
-             ├── UV Produktion
-             ├── UV Büro
-             └── UV Lager
         """
         if board not in self.child_boards:
             self.child_boards.append(board)
