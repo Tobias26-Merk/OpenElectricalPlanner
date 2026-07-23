@@ -24,6 +24,29 @@ class ElectricalNetwork:
         if board in self.distribution_boards:
             self.distribution_boards.remove(board)
 
+    def get_distribution_board(
+        self,
+        name: str,
+    ) -> DistributionBoard | None:
+        """
+        Returns a distribution board by its name.
+        """
+        for board in self.distribution_boards:
+            if board.name == name:
+                return board
+
+        return None
+
+    def contains_distribution_board(
+        self,
+        name: str,
+    ) -> bool:
+        """
+        Returns True if a distribution board with the given
+        name exists.
+        """
+        return self.get_distribution_board(name) is not None
+
     @property
     def board_count(self) -> int:
         return len(self.distribution_boards)

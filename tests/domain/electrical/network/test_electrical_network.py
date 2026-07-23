@@ -48,3 +48,36 @@ def test_remove_distribution_board():
     network.remove_distribution_board(board)
 
     assert network.board_count == 0
+
+
+def test_find_distribution_board():
+    network = ElectricalNetwork()
+
+    board = DistributionBoard(
+        id=EntityId.new(),
+        name="UV Produktion",
+    )
+
+    network.add_distribution_board(board)
+
+    assert network.get_distribution_board("UV Produktion") is board
+
+
+def test_find_unknown_distribution_board():
+    network = ElectricalNetwork()
+
+    assert network.get_distribution_board("XYZ") is None
+
+
+def test_contains_distribution_board():
+    network = ElectricalNetwork()
+
+    board = DistributionBoard(
+        id=EntityId.new(),
+        name="UV Büro",
+    )
+
+    network.add_distribution_board(board)
+
+    assert network.contains_distribution_board("UV Büro")
+    assert not network.contains_distribution_board("UV Lager")
