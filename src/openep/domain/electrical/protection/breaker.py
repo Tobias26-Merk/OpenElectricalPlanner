@@ -24,17 +24,8 @@ class Breaker(Entity):
     poles: PoleCount
 
     @property
-    def is_single_phase(self) -> bool:
-        return self.poles == PoleCount.ONE
-
-    @property
-    def is_three_phase(self) -> bool:
-        return self.poles == PoleCount.THREE
-
-    @property
     def designation(self) -> str:
         """
-        Returns the standard designation used on electrical drawings.
         Example:
             B16
             C32
@@ -45,8 +36,13 @@ class Breaker(Entity):
             f"{self.rated_current.amperes:g}"
         )
 
+    @property
+    def is_single_phase(self) -> bool:
+        return self.poles == PoleCount.ONE
+
+    @property
+    def is_three_phase(self) -> bool:
+        return self.poles == PoleCount.THREE
+
     def __str__(self) -> str:
-        return (
-            f"{self.designation} "
-            f"{self.poles.value}-pole"
-        )
+        return f"{self.designation} {self.poles.value}-pole"
