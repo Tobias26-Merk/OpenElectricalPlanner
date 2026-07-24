@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from openep.domain.electrical.protection import (
-    Breaker,
+from openep.domain.electrical.protection.breaker import Breaker
+from openep.domain.electrical.protection.breaker_characteristic import (
     BreakerCharacteristic,
-    PoleCount,
 )
+from openep.domain.electrical.protection.pole_count import PoleCount
 from openep.domain.electrical.value_objects import Current
 from openep.foundation.identifiers.entity_id import EntityId
 

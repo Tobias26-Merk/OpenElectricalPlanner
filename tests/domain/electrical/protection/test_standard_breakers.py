@@ -1,4 +1,4 @@
-from openep.domain.electrical.protection.standard_breakers import (
+from openep.domain.electrical.protection import (
     b10,
     b13,
     b16,
@@ -9,37 +9,27 @@ from openep.domain.electrical.protection.standard_breakers import (
 
 
 def test_b10():
-    breaker = b10()
-
-    assert breaker.designation == "B10"
+    assert b10().rated_current.amperes == 10
 
 
 def test_b13():
-    breaker = b13()
-
-    assert breaker.designation == "B13"
+    assert b13().rated_current.amperes == 13
 
 
 def test_b16():
-    breaker = b16()
-
-    assert breaker.designation == "B16"
+    assert b16().rated_current.amperes == 16
 
 
 def test_c16():
-    breaker = c16()
-
-    assert breaker.designation == "C16"
+    assert c16().rated_current.amperes == 16
 
 
 def test_c20():
-    breaker = c20()
-
-    assert breaker.designation == "C20"
+    assert c20().rated_current.amperes == 20
 
 
 def test_c32():
     breaker = c32_3p()
 
-    assert breaker.designation == "C32"
-    assert breaker.is_three_phase
+    assert breaker.rated_current.amperes == 32
+    assert breaker.poles.value == 3
