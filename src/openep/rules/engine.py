@@ -10,18 +10,17 @@ class RuleEngine:
     Executes engineering rules sequentially.
     """
 
-    def __init__(self) -> None:
-        self._rules: list[Rule] = []
+    def __init__(self, *rules: Rule) -> None:
+        self._rules: list[Rule] = list(rules)
 
-    def add_rule(self, rule: Rule) -> None:
+    def add(self, rule: Rule) -> "RuleEngine":
         self._rules.append(rule)
+        return self
 
-    def calculate(self, context: RuleContext) -> RuleResult:
-        result = RuleResult()
+    def calculate(self, circuit: object) -> RuleResult:
+        context = RuleContext(circuit)
 
         for rule in self._rules:
             rule.execute(context)
 
-        result.values.update(context.values)
-
-        return result
+        return context.result

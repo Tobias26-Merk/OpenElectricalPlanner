@@ -10,17 +10,23 @@ class DummyCircuit:
 
 
 class DummyRule(Rule):
+
     def execute(self, context: RuleContext) -> None:
-        context.set("answer", 42)
+        context.result.connected_load = 3520
+
+        context.set(
+            "connected_load",
+            3520,
+        )
 
 
 def test_engine():
-    engine = RuleEngine()
 
-    engine.add_rule(DummyRule())
-
-    result = engine.calculate(
-        RuleContext(DummyCircuit())
+    result = (
+        RuleEngine()
+        .add(DummyRule())
+        .calculate(DummyCircuit())
     )
 
-    assert result.values["answer"] == 42
+    assert result.connected_load == 3520
+    assert result.get("connected_load") == 3520

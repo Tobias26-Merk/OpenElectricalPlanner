@@ -7,12 +7,12 @@ from .context import RuleContext
 
 class Rule(ABC):
     """
-    Base class for all engineering rules.
+    Base class for every engineering rule.
     """
 
     @abstractmethod
     def execute(self, context: RuleContext) -> None:
         """
-        Executes the rule and updates the context.
+        Executes the rule.
         """
         raise NotImplementedError
