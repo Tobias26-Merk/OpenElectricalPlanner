@@ -61,3 +61,43 @@ def test_63a():
         )
         == 16.0
     )
+
+
+def test_exact_limit_18_5a():
+    assert (
+        CableSelector.select_cross_section(
+            18.5,
+            default_conditions(),
+        )
+        == 2.5
+    )
+
+
+def test_exact_limit_24a():
+    assert (
+        CableSelector.select_cross_section(
+            24,
+            default_conditions(),
+        )
+        == 4.0
+    )
+
+
+def test_exact_limit_41a():
+    assert (
+        CableSelector.select_cross_section(
+            41,
+            default_conditions(),
+        )
+        == 10.0
+    )
+
+
+def test_over_maximum():
+    import pytest
+
+    with pytest.raises(ValueError):
+        CableSelector.select_cross_section(
+            100,
+            default_conditions(),
+        )

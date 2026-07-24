@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from openep.domain.electrical.cable.current_capacity_table import (
+    CurrentCapacityTable,
+)
 from openep.domain.electrical.cable.installation_conditions import (
     InstallationConditions,
 )
@@ -7,12 +10,13 @@ from openep.domain.electrical.cable.installation_conditions import (
 
 class CableSelector:
     """
-    Selects a minimum copper conductor cross-section
-    based on operating current.
+    Selects the minimum conductor cross-section for the
+    specified operating current.
 
-    This is the initial implementation and will later
-    be extended with DIN VDE 0298-4 current-carrying
-    capacity tables and voltage-drop calculations.
+    A conservative sizing strategy is used:
+    If the operating current is exactly equal to the
+    permissible current of a conductor, the next larger
+    conductor cross-section is selected.
     """
 
     @staticmethod
@@ -21,24 +25,17 @@ class CableSelector:
         conditions: InstallationConditions,
     ) -> float:
 
-        if current <= 16:
-            return 1.5
+        table = CurrentCapacityTable.get(
+            conditions.method
+        )
 
-        if current <= 20:
-            return 2.5
+        for entry in table:
 
-        if current <= 25:
-            return 4.0
-
-        if current <= 32:
-            return 6.0
-
-        if current <= 40:
-            return 10.0
-
-        if current <= 63:
-            return 16.0
+            # Conservative design:
+            # current must remain below the permissible value.
+            if current < entry.current:
+                return entry.cross_section
 
         raise ValueError(
-            f"No cable defined for {current:.1f} A."
+            f"No suitable cable found for {current:.1f} A."
         )
