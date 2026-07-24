@@ -26,7 +26,11 @@ class Breaker(Entity):
     @property
     def designation(self) -> str:
         """
-        Returns the breaker designation (e.g. B16, C32).
+        Returns the standard designation used on electrical drawings.
+
+        Example:
+            B16
+            C32
         """
         return (
             f"{self.characteristic.value}"
