@@ -26,7 +26,8 @@ class CableSelector:
     ) -> float:
 
         table = CurrentCapacityTable.get(
-            conditions.method
+            conditions.method,
+            conditions.material,
         )
 
         for entry in table:

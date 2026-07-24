@@ -1,40 +1,80 @@
 from __future__ import annotations
 
-from openep.domain.electrical.cable.current_capacity import CurrentCapacity
-from openep.domain.electrical.cable.installation_method import InstallationMethod
+from openep.domain.electrical.cable.conductor_material import (
+    ConductorMaterial,
+)
+from openep.domain.electrical.cable.current_capacity_record import (
+    CurrentCapacityRecord,
+)
+from openep.domain.electrical.cable.installation_method import (
+    InstallationMethod,
+)
 
 
 class CurrentCapacityTable:
     """
-    Initial current-carrying capacity table.
+    Initial current carrying capacity table.
 
-    The values are intentionally kept small and will later
-    be replaced by complete DIN VDE 0298-4 tables.
+    Only installation method C is implemented.
     """
 
     TABLE = {
 
-        InstallationMethod.C: [
+        (
+            InstallationMethod.C,
+            ConductorMaterial.COPPER,
+        ): [
 
-            CurrentCapacity(1.5, 18.5),
+            CurrentCapacityRecord(
+                ConductorMaterial.COPPER,
+                1.5,
+                18.5,
+            ),
 
-            CurrentCapacity(2.5, 24),
+            CurrentCapacityRecord(
+                ConductorMaterial.COPPER,
+                2.5,
+                24,
+            ),
 
-            CurrentCapacity(4.0, 32),
+            CurrentCapacityRecord(
+                ConductorMaterial.COPPER,
+                4.0,
+                32,
+            ),
 
-            CurrentCapacity(6.0, 41),
+            CurrentCapacityRecord(
+                ConductorMaterial.COPPER,
+                6.0,
+                41,
+            ),
 
-            CurrentCapacity(10.0, 57),
+            CurrentCapacityRecord(
+                ConductorMaterial.COPPER,
+                10.0,
+                57,
+            ),
 
-            CurrentCapacity(16.0, 76),
-
+            CurrentCapacityRecord(
+                ConductorMaterial.COPPER,
+                16.0,
+                76,
+            ),
         ]
     }
 
     @classmethod
-    def get(cls, method: InstallationMethod):
+    def get(
+        cls,
+        method: InstallationMethod,
+        material: ConductorMaterial,
+    ):
 
-        if method not in cls.TABLE:
-            raise ValueError(f"No table for {method}")
+        key = (method, material)
 
-        return cls.TABLE[method]
+        if key not in cls.TABLE:
+            raise ValueError(
+                f"No table for {method} / {material}"
+            )
+
+        return cls.TABLE[key]

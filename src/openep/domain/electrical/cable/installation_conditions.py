@@ -2,7 +2,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .installation_method import InstallationMethod
+from openep.domain.electrical.cable.conductor_material import (
+    ConductorMaterial,
+)
+from openep.domain.electrical.cable.installation_method import (
+    InstallationMethod,
+)
 
 
 @dataclass(slots=True)
@@ -12,6 +17,8 @@ class InstallationConditions:
     """
 
     method: InstallationMethod
+
+    material: ConductorMaterial = ConductorMaterial.COPPER
 
     ambient_temperature: float = 30.0
 

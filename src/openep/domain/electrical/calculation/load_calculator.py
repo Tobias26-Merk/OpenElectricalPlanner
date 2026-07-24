@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from openep.domain.electrical.circuit import Circuit
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from openep.domain.electrical.circuit import Circuit
 
 
 class LoadCalculator:
@@ -9,7 +12,7 @@ class LoadCalculator:
     """
 
     @staticmethod
-    def connected_load(circuit: Circuit) -> float:
+    def connected_load(circuit: "Circuit") -> float:
         total = 0.0
 
         for device in circuit.devices:

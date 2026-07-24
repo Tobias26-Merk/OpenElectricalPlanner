@@ -1,9 +1,17 @@
 from __future__ import annotations
 
-from openep.domain.electrical.calculation.load_calculator import LoadCalculator
-from openep.domain.electrical.circuit import Circuit
+from typing import TYPE_CHECKING
+
+from openep.domain.electrical.calculation.load_calculator import (
+    LoadCalculator,
+)
 from openep.domain.electrical.protection.breaker import Breaker
-from openep.domain.electrical.protection.breaker_selector import BreakerSelector
+from openep.domain.electrical.protection.breaker_selector import (
+    BreakerSelector,
+)
+
+if TYPE_CHECKING:
+    from openep.domain.electrical.circuit import Circuit
 
 
 class CircuitBreakerSelector:
@@ -12,7 +20,7 @@ class CircuitBreakerSelector:
     """
 
     @staticmethod
-    def select(circuit: Circuit) -> Breaker:
+    def select(circuit: "Circuit") -> Breaker:
         connected_load = LoadCalculator.connected_load(circuit)
 
         current = LoadCalculator.operating_current(
