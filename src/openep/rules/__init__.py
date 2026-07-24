@@ -1,3 +1,4 @@
+from .breaker_rule import BreakerRule
 from .connected_load_rule import ConnectedLoadRule
 from .context import RuleContext
 from .engine import RuleEngine
@@ -12,4 +13,5 @@ __all__ = [
     "RuleEngine",
     "ConnectedLoadRule",
     "OperatingCurrentRule",
+    "BreakerRule",
 ]
