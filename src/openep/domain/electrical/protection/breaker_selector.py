@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from openep.domain.electrical.protection import (
-    Breaker,
+from openep.domain.electrical.protection.breaker import Breaker
+from openep.domain.electrical.protection.standard_breakers import (
     b10,
     b13,
     b16,
-    c16,
     c20,
     c32_3p,
 )
@@ -13,7 +12,7 @@ from openep.domain.electrical.protection import (
 
 class BreakerSelector:
     """
-    Selects a standard breaker based on the required current
+    Selects a standard breaker based on required current
     and number of poles.
     """
 
@@ -22,12 +21,13 @@ class BreakerSelector:
         current: float,
         poles: int = 1,
     ) -> Breaker:
+
         if poles == 3:
             if current <= 32:
                 return c32_3p()
 
             raise ValueError(
-                f"No standard 3-pole breaker for {current} A."
+                f"No 3-pole breaker available for {current} A."
             )
 
         if current <= 10:
@@ -43,5 +43,5 @@ class BreakerSelector:
             return c20()
 
         raise ValueError(
-            f"No standard breaker for {current} A."
+            f"No breaker available for {current} A."
         )
