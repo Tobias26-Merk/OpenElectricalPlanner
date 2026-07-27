@@ -1,9 +1,15 @@
 from openep.domain.electrical.circuit import Circuit
 from openep.domain.electrical.cable.cable import Cable
 from openep.domain.electrical.cable.cable_type import CableType
-from openep.domain.electrical.cable.conductor_material import ConductorMaterial
-from openep.domain.electrical.cable.insulation_type import InsulationType
-from openep.domain.electrical.cable.installation_method import InstallationMethod
+from openep.domain.electrical.cable.conductor_material import (
+    ConductorMaterial,
+)
+from openep.domain.electrical.cable.insulation_type import (
+    InsulationType,
+)
+from openep.domain.electrical.cable.installation_method import (
+    InstallationMethod,
+)
 from openep.domain.electrical.protection import (
     Breaker,
     BreakerCharacteristic,
@@ -43,6 +49,7 @@ def test_assign_cable():
     cable = Cable(
         id=EntityId.new(),
         designation="NYM-J",
+        cross_section=2.5,
         length=Length.from_meters(25),
         type=CableType.NYM,
         material=ConductorMaterial.COPPER,

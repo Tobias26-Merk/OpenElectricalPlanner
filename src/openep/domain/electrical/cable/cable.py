@@ -24,11 +24,19 @@ class Cable(Entity):
     """
 
     id: EntityId
+
     designation: str
+
+    cross_section: float
+
     length: Length
+
     type: CableType
+
     material: ConductorMaterial
+
     insulation: InsulationType
+
     installation_method: InstallationMethod
 
     def __str__(self) -> str:

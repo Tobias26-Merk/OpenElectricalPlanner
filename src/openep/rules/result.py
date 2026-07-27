@@ -3,6 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from openep.domain.electrical.calculation.voltage_drop import (
+    VoltageDrop,
+)
 from openep.domain.electrical.cable.cable import Cable
 from openep.domain.electrical.protection.breaker import Breaker
 
@@ -21,7 +24,7 @@ class RuleResult:
 
     cable: Cable | None = None
 
-    voltage_drop: float | None = None
+    voltage_drop: VoltageDrop | None = None
 
     passed: bool = True
 

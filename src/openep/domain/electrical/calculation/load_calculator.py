@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 class LoadCalculator:
     """
-    Calculates the connected load of a circuit.
+    Calculates electrical values of a circuit.
     """
 
     @staticmethod
@@ -16,15 +16,10 @@ class LoadCalculator:
         total = 0.0
 
         for device in circuit.devices:
-            power = getattr(device, "power", None)
-
-            if power is None:
+            if device.load is None:
                 continue
 
-            if hasattr(power, "watts"):
-                total += power.watts
-            else:
-                total += float(power)
+            total += device.load.apparent_power.volt_amperes
 
         return total
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from .design_context import DesignContext
 from .result import RuleResult
 
 
@@ -13,6 +14,8 @@ class RuleContext:
     """
 
     circuit: object
+
+    design: DesignContext = field(default_factory=DesignContext)
 
     result: RuleResult = field(default_factory=RuleResult)
 

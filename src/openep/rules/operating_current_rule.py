@@ -1,20 +1,28 @@
-from openep.domain.electrical.calculation.load_calculator import LoadCalculator
+from __future__ import annotations
+
+from openep.domain.electrical.calculation.load_calculator import (
+    LoadCalculator,
+)
 
 from .context import RuleContext
 from .rule import Rule
 
 
 class OperatingCurrentRule(Rule):
-    """Calculates the operating current of a circuit."""
+    """
+    Calculates the operating current of a circuit.
+
+    Requires:
+        ConnectedLoadRule
+    """
 
     def __init__(self) -> None:
         self._calculator = LoadCalculator()
 
     def execute(self, context: RuleContext) -> None:
-        # Prefer the typed result model
         connected_load = context.result.connected_load
 
-        # Backwards compatibility for existing code/tests
+        # Backwards compatibility
         if connected_load is None:
             connected_load = context.get("connected_load")
 
@@ -24,13 +32,12 @@ class OperatingCurrentRule(Rule):
             )
 
         operating_current = self._calculator.operating_current(
-            power=connected_load,
+            power_watts=connected_load,
+            voltage=context.design.nominal_voltage,
         )
 
-        # Store in the typed result
         context.result.operating_current = operating_current
 
-        # Store in the generic dictionary for backwards compatibility
         context.set(
             "operating_current",
             operating_current,
